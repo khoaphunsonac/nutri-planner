@@ -41,7 +41,9 @@
     <nav class="navbar navbar-expand-lg shadow-sm bg-dash px-3 py-2">
     <div class="container-fluid">
         <!-- Nút menu mobile -->
-        <button class="btn btn-outline-light d-lg-none me-2" onclick="toggleSidebar()">☰</button>
+        <button class="btn btn-outline-light d-lg-none me-2" type="button" onclick="toggleSidebar()" aria-label="Mở menu quản trị" aria-controls="sidebar" aria-expanded="false">
+            <i class="bi bi-list"></i>
+        </button>
 
         <!-- Logo -->
         <a class="navbar-brand text-light" href="{{ route('dashboard') }}">
@@ -89,11 +91,11 @@
     <aside class="sidebar" id="sidebar">
         <a href="{{ route('dashboard') }}" class="text-decoration-none text-dark">
             <div class="sidebar-header p-3">
-                <h5 class="m-0">🍴 Nutri Planner</h5>
+                <h5 class="m-0"><i class="bi bi-heart-pulse me-2"></i>Nutri Planner</h5>
+                <small>Quản trị hệ thống</small>
             </div>
         </a>
-        {{-- hiện vãn chưa có link được nha anh em test link bên anh em đi --}}
-        <a href="{{ route('dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><i class="bi bi-speedometer2"></i> Dashboard</a>
         <a href="{{ route('users.index') }}"><i class="bi bi-people"></i> Người dùng</a>
         <a href="{{ route('admin.meal_types.index') }}"><i class="bi bi-grid"></i> Loại món ăn</a>
         <a href="{{ route('diettypes.index') }}"><i class="bi bi-list-ul"></i> Loại chế độ ăn</a>
@@ -145,9 +147,17 @@
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebarOverlay');
-            sidebar.classList.toggle('show');
-            overlay.classList.toggle('show');
+            const trigger = document.querySelector('[aria-controls="sidebar"]');
+            const isOpen = sidebar.classList.toggle('show');
+            overlay.classList.toggle('show', isOpen);
+            trigger?.setAttribute('aria-expanded', String(isOpen));
         }
+
+        document.querySelectorAll('#sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 992) toggleSidebar();
+            });
+        });
     </script>
 </body>
 

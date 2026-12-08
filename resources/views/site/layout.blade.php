@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     {{-- favicon --}}
     <link rel="apple-touch-icon" sizes="57x57"
         href="{{ asset('assets/admin/img/avatar/favicon.ico/apple-icon-57x57.png') }}">
@@ -48,14 +49,14 @@
     <title>Nutri Planner</title>
 </head>
 
-<body>
+<body id="top">
 
     <nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container-fluid">
+    <div class="container-fluid px-3 px-lg-4">
         <a class="navbar-brand" href="{{ route('home') }}">
         {{-- <a class="navbar-brand" href="{{ route('index') }}"> --}}
             {{-- <img src="{{ asset('assets/admin/img/avatar/logo-fitfood.jpg') }}" alt="Logo"> --}}
-            <img src="{{ asset('assets/admin/img/avatar/logochinh.png') }}" alt="logo fitfood" style="width: 80%; height: 37px;">
+            <img src="{{ asset('assets/admin/img/avatar/logochinh.png') }}" alt="Nutri Planner" style="width: 150px; height: auto;">
         </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -95,7 +96,7 @@
                     </a>
                 </li>
                 </ul>
-                <div class="right-menu d-flex align-items-center">
+                    <div class="right-menu d-flex align-items-center flex-wrap justify-content-end">
                     @if (Auth::check())
                         <div class="user-dropdown">
                             <span class="user-name-highlight">Xin chào {{ Auth::user()->username }}</span>
@@ -147,8 +148,8 @@
         </div>
     </nav>
     <!-- icon message -->
-    <a href="" class="message-icon">
-        <i class="bi bi-house-door"></i>
+    <a href="#top" class="message-icon" aria-label="Về đầu trang">
+        <i class="bi bi-arrow-up"></i>
     </a>
     {{-- kế thừa --}}
     <div class="content-wrapper">

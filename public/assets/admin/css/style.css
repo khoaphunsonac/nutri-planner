@@ -1,9 +1,9 @@
 /* reset cơ bản */
 
 html {
-    font-size: 110%;
+    font-size: 100%;
     box-sizing: border-box;
-}
+    }
 
 *,
 *::before,
@@ -12,10 +12,10 @@ html {
 }
 
 body {
-    background-color: #f1f1f1;
+    background: #f3f6fa;
+    color: #17202a;
     margin: 0;
     font-family: "Noto Sans", sans-serif;
-    /* default cho body là Noto Sans */
 }
 
 /* Navbar */
@@ -32,13 +32,13 @@ body {
 }
 
 .bg-dash {
-    background-color: #3f444c !important;
+    background: linear-gradient(110deg, #17202a, #263645) !important;
 }
 
 /* Sidebar */
 
 .sidebar {
-    background-color: #111111;
+    background: #17202a;
     position: fixed;
     top: 56px;
     left: 0;
@@ -78,8 +78,9 @@ body {
 
 .sidebar a:hover,
 .sidebar a.active {
-    background-color: #767676;
-    border-left: 4px solid #fff;
+    background: rgba(255,255,255,.1);
+    border-left: 4px solid #f59e0b;
+    color: #fff;
 }
 
 .sidebar a i {
@@ -96,7 +97,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(15, 23, 42, 0.58);
     z-index: 1040;
 }
 
@@ -104,13 +105,21 @@ body {
 
 .content-wrapper {
     margin-left: 220px;
-    padding-top: 68px;
-    /* padding-top: 68px; là then chốt để ko bị đè */
-    padding-right: 2rem;
-    padding-left: 2rem;
-    padding-bottom: 2rem;
+    padding: 88px clamp(1rem, 3vw, 2.5rem) 2.5rem;
     transition: margin-left 0.3s ease;
 }
+
+.card, .dashboard-card, .dashboard-link {
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .06);
+}
+
+.table-responsive { border-radius: 14px; }
+.table { margin-bottom: 0; }
+.btn { border-radius: 10px; font-weight: 600; }
+.form-control, .form-select { border-radius: 10px; min-height: 42px; }
+.form-control:focus, .form-select:focus { border-color: #13a5c2; box-shadow: 0 0 0 .2rem rgba(19, 165, 194, .14); }
 
 .overview {
     background-color: #13a5c2;

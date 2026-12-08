@@ -3,6 +3,15 @@
 @section('content')
     {{-- style --}}
     <style>
+        .meals-page { background: #f8fafc; padding-bottom: 3rem; }
+        .meals-page > .card { width: min(100% - 2rem, 1240px); margin-inline: auto; }
+        .meal-card { border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; }
+        .meal-card .image-wrapper { padding-top: 72% !important; }
+        .meal-card .card-body { padding: 1.15rem; }
+        .meal-card .card-title { font-size: 1.05rem; font-weight: 700; }
+        .meal-card .card-text { min-height: 2.8rem; }
+        .favorite-form { top: 12px !important; right: 12px !important; }
+        .btn-favorite { width: 40px; height: 40px; border-radius: 50%; background: rgba(15,23,42,.58) !important; display: grid; place-items: center; }
         .shadow-text {
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
@@ -47,7 +56,8 @@
     </style>
 
         
-        <div class=" meal-header align-items-center text-center" >
+        <div class="meals-page">
+        <div class="meal-header align-items-center text-center">
             <div class="container mb-3" >
                 <h2 class="display-5 fw-bold text-white shadow-text">Kế hoạch món ăn mỗi bữa</h2>
                 <div class="scroll-down-icon">
@@ -283,9 +293,10 @@
                 
             </div>
 
+         </div>
         </div>
    
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script >
     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
     var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {

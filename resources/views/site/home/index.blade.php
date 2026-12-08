@@ -92,10 +92,6 @@
                   $displayFat = round($totalFat);
                   $displayKcal = round($totalKcal, 1);
 
-                // hiển thị ảnh
-                $image = $meal->image_url ?? '';
-                $imageURL = $image ? url("uploads/meals/{$image}") : "https://placehold.co/300x400?text=No+Image";
-                                              
             @endphp
             <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4" >
                 <div class="card meal-card shadow-sm h-100" >
