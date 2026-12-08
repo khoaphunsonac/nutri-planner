@@ -22,6 +22,9 @@ use App\Http\Controllers\MealsController;
 use App\Http\Controllers\FeedbackController as SiteFeedbackController;
 use App\Http\Controllers\RegisterController;
 
+// Health check cho Render: không chạm DB để deploy không phụ thuộc vào kết nối MySQL
+Route::get('/healthz', fn () => response('ok', 200))->withoutMiddleware(['web'])->name('healthz');
+
 // FORM LOGIN (Hiển thị giao diện)
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 
