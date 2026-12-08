@@ -63,7 +63,7 @@
                             <div class="col-md-6">
                                 @if ($meal->image_url)
                                     <div class="text-center">
-                                        <img src="{{ asset('uploads/meals/' . $meal->image_url) }}"
+                                        <img src="{{ \App\Models\MealModel::imageUrl($meal->image_url) }}"
                                             alt="{{ $meal->name }}" class="img-fluid rounded shadow"
                                             style="max-height: 200px;">
                                     </div>

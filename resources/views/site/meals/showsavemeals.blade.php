@@ -78,9 +78,7 @@
                 <div class="col-md-4">
                     <div class="card meal-card">
                         @php
-                            $imageURL = $meal->image_url 
-                                ? url("uploads/meals/{$meal->image_url}") 
-                                : "https://placehold.co/300x400?text=No+Image";
+                            $imageURL = \App\Models\MealModel::imageUrl($meal->image_url) ?? "https://placehold.co/300x400?text=No+Image";
 
                             $totalPro = 0;
                             $totalCarbs= 0;

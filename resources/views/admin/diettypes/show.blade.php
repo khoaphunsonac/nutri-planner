@@ -67,7 +67,7 @@
                                     <a href="{{ route('meals.show', $meal->id) }}" class="full-cell-link">
                                         @if ($meal->image_url)
                                         
-                                            <img src="{{ asset('uploads/meals/' . $meal->image_url) }}" alt="{{$meal->name}}" style="max-height: 50px;" class="img-thumbnail">
+                                            <img src="{{ \App\Models\MealModel::imageUrl($meal->image_url) }}" alt="{{$meal->name}}" style="max-height: 50px;" class="img-thumbnail">
                                         @else
                                             <span class="text-muted">Không có ảnh</span>
                                         @endif

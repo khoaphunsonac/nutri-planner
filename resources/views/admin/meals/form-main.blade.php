@@ -192,7 +192,7 @@
                                     <div class="mt-2" id="currentImage">
                                         <small class="text-muted">Hình ảnh hiện tại:</small>
                                         <div class="border rounded p-2 mt-1">
-                                            <img src="{{ asset('uploads/meals/' . $meal->image_url) }}"
+                                            <img src="{{ \App\Models\MealModel::imageUrl($meal->image_url) }}"
                                                 alt="{{ $meal->name }}" class="img-thumbnail" style="max-height: 100px;">
                                         </div>
                                     </div>

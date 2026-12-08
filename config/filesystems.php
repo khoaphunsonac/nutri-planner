@@ -56,7 +56,33 @@ return [
             'throw' => false,
         ],
 
+        // Cloudflare R2 (API tương thích S3)
+        'r2' => [
+            'driver' => 's3',
+            'key' => env('R2_ACCESS_KEY_ID'),
+            'secret' => env('R2_SECRET_ACCESS_KEY'),
+            'region' => 'auto',
+            'bucket' => env('R2_BUCKET'),
+            // https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+            'endpoint' => env('R2_ENDPOINT'),
+            // URL công khai của bucket: domain r2.dev hoặc custom domain
+            'url' => env('R2_PUBLIC_URL'),
+            'use_path_style_endpoint' => true,
+            'throw' => true,
+        ],
+
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Meal Image Disk
+    |--------------------------------------------------------------------------
+    |
+    | Disk dùng để lưu ảnh món ăn. Mặc định là Cloudflare R2.
+    |
+    */
+
+    'meal_image_disk' => env('MEAL_IMAGE_DISK', 'r2'),
 
     /*
     |--------------------------------------------------------------------------

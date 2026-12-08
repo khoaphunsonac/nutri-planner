@@ -4,7 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class MealModel extends Model
 {
@@ -23,6 +26,42 @@ class MealModel extends Model
     ];
 
     protected $dates = ['created_at', 'updated_at', 'deleted_at'];
+
+    /** Thư mục chứa ảnh món ăn trên disk lưu trữ (R2). */
+    public const IMAGE_DIR = 'meals';
+
+    public static function imageDisk(): Filesystem
+    {
+        return Storage::disk(config('filesystems.meal_image_disk'));
+    }
+
+    public static function imagePath(string $fileName): string
+    {
+        return self::IMAGE_DIR . '/' . $fileName;
+    }
+
+    /**
+     * URL công khai của ảnh món ăn, null nếu không có ảnh.
+     * Nhận tên file lưu trong cột image_url (hoặc một URL đầy đủ).
+     */
+    public static function imageUrl(?string $fileName): ?string
+    {
+        if (!$fileName) {
+            return null;
+        }
+
+        if (Str::startsWith($fileName, ['http://', 'https://'])) {
+            return $fileName;
+        }
+
+        return self::imageDisk()->url(self::imagePath($fileName));
+    }
+
+    // $meal->image_src
+    public function getImageSrcAttribute(): ?string
+    {
+        return self::imageUrl($this->image_url);
+    }
 
     // Relationships
     public function dietType()

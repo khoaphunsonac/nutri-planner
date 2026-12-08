@@ -97,7 +97,7 @@
                 <div class="card meal-card shadow-sm h-100" >
                         @php
                             $image = $latest->image_url ?? '';
-                            $imageURL = $image ? url("uploads/meals/{$image}") : "https://placehold.co/300x400?text=No+Image";
+                            $imageURL = \App\Models\MealModel::imageUrl($image) ?? "https://placehold.co/300x400?text=No+Image";
                             $user = auth()->user();
                             $liked = false;
                             if ($user && $user->savemeal) {

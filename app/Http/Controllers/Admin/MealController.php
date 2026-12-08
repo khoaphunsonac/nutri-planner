@@ -91,17 +91,13 @@ class MealController extends Controller
         try {
             DB::beginTransaction();
 
-            // Handle image upload
+            // Upload ảnh lên Cloudflare R2
             if ($request->hasFile('image')) {
                 $image = $request->file('image');
-                $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
+                $newImageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
 
-                $uploadPath = public_path('uploads/meals');
-                if (!file_exists($uploadPath)) {
-                    mkdir($uploadPath, 0755, true);
-                }
-
-                $image->move($uploadPath, $imageName);
+                MealModel::imageDisk()->putFileAs(MealModel::IMAGE_DIR, $image, $newImageName);
+                $imageName = $newImageName; // chỉ gán sau khi upload thành công
                 $validatedData['image_url'] = $imageName;
             }
 
@@ -109,12 +105,9 @@ class MealController extends Controller
                 // Update existing meal
                 $meal = MealModel::findOrFail($id);
 
-                // Delete old image if new image is uploaded
+                // Ảnh cũ sẽ được xoá sau khi lưu DB thành công
                 if (isset($validatedData['image_url']) && $meal->image_url) {
-                    $oldImagePath = public_path('uploads/meals/' . $meal->image_url);
-                    if (file_exists($oldImagePath)) {
-                        unlink($oldImagePath);
-                    }
+                    $oldImageName = $meal->image_url;
                 }
 
                 $meal->update($validatedData);
@@ -134,16 +127,17 @@ class MealController extends Controller
 
             DB::commit();
 
+            if (isset($oldImageName)) {
+                $this->deleteImage($oldImageName);
+            }
+
             return redirect()->route('meals.index')->with('success', $message);
         } catch (\Exception $e) {
             DB::rollback();
 
-            // Delete uploaded image if transaction failed
+            // Xoá ảnh vừa upload nếu lưu thất bại
             if (isset($imageName)) {
-                $imagePath = public_path('uploads/meals/' . $imageName);
-                if (file_exists($imagePath)) {
-                    unlink($imagePath);
-                }
+                $this->deleteImage($imageName);
             }
 
             Log::error('Error saving meal: ' . $e->getMessage());
@@ -173,16 +167,26 @@ class MealController extends Controller
     {
         $meal = MealModel::findOrFail($id);
 
-        // Delete image file if exists
-        if ($meal->image_url) {
-            $imagePath = public_path('uploads/meals/' . $meal->image_url);
-            if (file_exists($imagePath)) {
-                unlink($imagePath);
-            }
-        }
+        $imageName = $meal->image_url;
 
         $meal->delete();
+
+        if ($imageName) {
+            $this->deleteImage($imageName);
+        }
         return redirect()->route('meals.index')->with('success', 'Đã xóa món ăn.');
+    }
+
+    /**
+     * Xoá ảnh món ăn trên R2. Lỗi chỉ được ghi log, không làm hỏng request.
+     */
+    private function deleteImage(string $imageName): void
+    {
+        try {
+            MealModel::imageDisk()->delete(MealModel::imagePath($imageName));
+        } catch (\Throwable $e) {
+            Log::warning('Không xoá được ảnh món ăn ' . $imageName . ': ' . $e->getMessage());
+        }
     }
 
     /**
